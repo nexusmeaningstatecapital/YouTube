@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="my" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ဗီဒီယို အမြန်ဒေါင်းလုပ် | TikTok • X • YouTube (YTSave)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans Myanmar"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#050608',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        @keyframes blobFloat {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(26px, -32px) scale(1.07); }
+            66% { transform: translate(-20px, 22px) scale(0.94); }
+        }
+        .aurora-blob {
+            animation: blobFloat 15s ease-in-out infinite;
+            transition: background-color 0.6s ease;
+        }
+        .aurora-blob-delay-1 {
+            animation: blobFloat 19s ease-in-out infinite reverse;
+            animation-delay: -5s;
+            transition: background-color 0.6s ease;
+        }
+        .aurora-blob-delay-2 {
+            animation: blobFloat 23s ease-in-out infinite;
+            animation-delay: -9s;
+            transition: background-color 0.6s ease;
+        }
+        .glass-card {
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+        }
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(12px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-reveal {
+            animation: revealUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes progressSlide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        .progress-animated {
+            background-size: 200% 100%;
+            animation: progressSlide 1.2s linear infinite;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, -14px) scale(0.95); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        .toast-enter {
+            animation: toastIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body data-platform="tiktok" class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 min-h-screen flex flex-col relative transition-colors duration-500 selection:bg-cyan-500/30">
+
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div id="blob1" class="aurora-blob absolute -top-28 -left-24 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-cyan-500/15 dark:bg-cyan-500/20 blur-[105px]"></div>
+        <div id="blob2" class="aurora-blob-delay-1 absolute top-1/3 -right-28 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-rose-500/15 dark:bg-rose-600/20 blur-[100px]"></div>
+        <div id="blob3" class="aurora-blob-delay-2 absolute -bottom-24 left-1/4 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full bg-sky-400/15 dark:bg-sky-700/15 blur-[115px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(rgba(15,23,42,0.05)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
+
+    <div id="toastContainer" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none w-[92%] max-w-sm"></div>
+
+    <header class="sticky top-0 z-30 border-b border-slate-200/70 dark:border-white/[0.06] bg-white/60 dark:bg-obsidian/60 glass-card">
+        <div class="max-w-xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div id="brandIcon" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-cyan-500 to-rose-500 text-white flex items-center justify-center shadow-lg transition-all duration-500">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <h1 class="font-bold text-sm sm:text-base tracking-tight">ဗီဒီယို အမြန်ဒေါင်းလုပ်</h1>
+                    <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">TikTok • X • YouTube (YTSave)</p>
+                </div>
+            </div>
+
+            <button id="themeToggle" type="button" aria-label="အလင်း/အမှောင် ပြောင်းရန်"
+                class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-200/80 dark:bg-white/[0.08] border border-slate-300/60 dark:border-white/[0.1] text-slate-700 dark:text-amber-300 transition-all active:scale-95">
+                <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                </svg>
+                <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-6">
+
+        <section class="text-center space-y-3">
+            <div id="platformBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-500/20 transition-all duration-300">
+                <span id="platformDot" class="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse"></span>
+                <span id="platformBadgeText">No API Key • YTSave YT • Clean JS</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                TikTok, X & YouTube <span id="heroGradient" class="bg-gradient-to-r from-cyan-400 via-sky-400 to-rose-500 bg-clip-text text-transparent">အလွယ်ကူဆုံး ဒေါင်းမည်</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
+                TikTok နှင့် X ကို ဖုန်း Downloads ထဲသို့ တိုက်ရိုက်သိမ်းနိုင်ပြီး YouTube အတွက် YTSave ချိတ်ဆက်မှု ပါဝင်ပါသည်။
+            </p>
+        </section>
+
+        <section class="glass-card bg-white/75 dark:bg-white/[0.035] rounded-3xl p-4 sm:p-6 border border-slate-200/80 dark:border-white/[0.08] shadow-2xl space-y-5">
+
+            <div class="flex items-center justify-between px-1">
+                <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">ဖုန်း Downloads ထဲ အလိုအလျောက် သိမ်းမည်</span>
+                <button id="autoDownloadToggle" type="button" role="switch" aria-checked="true"
+                    class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-cyan-500 transition-colors">
+                    <span id="autoDownloadThumb" class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-white shadow-md transition"></span>
+                </button>
+            </div>
+
+            <div class="relative flex items-center rounded-2xl bg-white/95 dark:bg-obsidian/80 border border-slate-300/80 dark:border-white/[0.1]">
+                <input type="url" id="videoUrl" placeholder="TikTok, X သို့မဟုတ် YouTube လင့်ခ် ထည့်ပါ..."
+                    class="w-full pl-4 pr-28 py-4 bg-transparent text-sm sm:text-base placeholder:text-slate-400 focus:outline-none" autocomplete="off" />
+                <div class="absolute right-2 flex items-center gap-1">
+                    <button type="button" id="clearBtn" title="ရှင်းရန်"
+                        class="hidden w-9 h-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-500 hover:bg-rose-500/10 transition">✕</button>
+                    <button type="button" id="pasteBtn"
+                        class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.08] text-slate-700 dark:text-slate-200 text-xs font-bold border border-slate-200/80 dark:border-white/[0.08] transition">Paste</button>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Quality & Format</span>
+                    <span id="selectedFormatLabel" class="text-[11px] font-bold text-cyan-600 dark:text-cyan-400">4K Max • MP4</span>
+                </div>
+                <div id="qualitySelector" class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-200/70 dark:bg-obsidian/70 border border-slate-200/80 dark:border-white/[0.08]">
+                    <button type="button" data-format="4k" class="quality-pill py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center">
+                        <span>4K Max</span><span class="text-[10px] opacity-75">MP4</span>
+                    </button>
+                    <button type="button" data-format="hd" class="quality-pill py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center">
+                        <span>HD Video</span><span class="text-[10px] opacity-75">MP4</span>
+                    </button>
+                    <button type="button" data-format="mp3" class="quality-pill py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center">
+                        <span>Audio Only</span><span class="text-[10px] opacity-75">MP3</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="downloadBtn" type="button"
+                class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-500 to-rose-500 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-3 disabled:opacity-60 active:scale-[0.99]">
+                <svg id="btnSpinner" class="w-5 h-5 shrink-0 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span id="btnText">Download လုပ်ရန်</span>
+            </button>
+
+            <div id="statusBox" class="hidden rounded-2xl p-4 bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/[0.08] space-y-2.5 animate-reveal">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-semibold">
+                    <span id="statusLabel">ဗီဒီယို ရှာဖွေနေပါသည်...</span>
+                    <span id="statusPercent" class="text-[11px] font-bold text-slate-500">30%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/[0.08] overflow-hidden">
+                    <div id="progressBar" class="h-full w-1/3 rounded-full bg-gradient-to-r from-cyan-400 via-sky-500 to-rose-500 progress-animated transition-all duration-300"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="previewCard" class="hidden glass-card bg-white/80 dark:bg-white/[0.04] rounded-3xl overflow-hidden border border-slate-200/80 dark:border-white/[0.1] shadow-2xl animate-reveal">
+            <div id="videoPreviewWrap" class="relative bg-black aspect-video w-full flex items-center justify-center overflow-hidden">
+                <video id="videoPlayer" controls playsinline preload="metadata" class="w-full h-full object-contain"></video>
+            </div>
+            <div id="audioPreviewWrap" class="hidden p-5 pb-0">
+                <audio id="audioPlayer" controls preload="metadata" class="w-full h-10"></audio>
+            </div>
+            <div class="p-4 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p id="mediaTitle" class="font-bold text-sm truncate">မီဒီယာ</p>
+                        <p id="mediaMeta" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">4K Max • MP4</p>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                        အသင့်ဖြစ်ပါပြီ ✓
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="saveToPhoneBtn" type="button"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                        ဖုန်းထဲ သိမ်းရန်
+                    </button>
+                    <button id="copyLinkBtn" type="button"
+                        class="w-full py-3.5 px-4 rounded-2xl bg-slate-100 dark:bg-white/[0.08] font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
+                        Link ကူးယူရန်
+                    </button>
+                </div>
+                <a id="directDownloadLink" href="#" target="_blank" rel="noopener noreferrer" download
+                    class="w-full py-2 px-3 rounded-xl text-center text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-500 block">
+                    အလိုအလျောက် မဆင်းပါက ဤနေရာမှ တိုက်ရိုက်ဖွင့်၍ Save လုပ်ပါ →
+                </a>
+            </div>
+        </section>
+
+        <section id="youtubeCard" class="hidden glass-card bg-white/80 dark:bg-white/[0.04] rounded-3xl overflow-hidden border border-red-500/20 shadow-2xl animate-reveal p-4 sm:p-5 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-red-500/15 text-red-500 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <p class="font-bold text-sm">YouTube YTSave Downloader</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">လင့်ခ်ကို Copy ကူးပြီးဖြစ်၍ အောက်ပါခလုတ်ကိုနှိပ်ပြီး Paste ချရုံပါပဲ။</p>
+                </div>
+            </div>
+            <button type="button" data-yt-site="https://app.ytsave.to/en3/" class="yt-open-btn w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-red-500 to-rose-600 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition shadow-lg">
+                YTSave ဖြင့် YouTube ဒေါင်းမည် ↗
+            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-yt-site="https://snapany.com/youtube-video-downloader" class="yt-open-btn py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-white/[0.08] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                    SnapAny ↗
+                </button>
+                <button type="button" id="ytCopyOnlyBtn" class="py-2.5 px-3 rounded-2xl bg-slate-100 dark:bg-white/[0.08] font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
+                    YouTube Link Copy
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-6 text-center text-[11px] text-slate-400 dark:text-slate-500 px-4">
+        YTSave YT • TikTok & X Direct • Standalone Index
+    </footer>
+
+    <script>
+        (function () {
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('themeToggle');
+            const autoDownloadToggle = document.getElementById('autoDownloadToggle');
+            const autoDownloadThumb = document.getElementById('autoDownloadThumb');
+            const videoUrlInput = document.getElementById('videoUrl');
+            const pasteBtn = document.getElementById('pasteBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const selectedFormatLabel = document.getElementById('selectedFormatLabel');
+            const qualityPills = Array.from(document.querySelectorAll('.quality-pill'));
+            const downloadBtn = document.getElementById('downloadBtn');
+            const btnSpinner = document.getElementById('btnSpinner');
+            const btnText = document.getElementById('btnText');
+            const statusBox = document.getElementById('statusBox');
+            const statusLabel = document.getElementById('statusLabel');
+            const statusPercent = document.getElementById('statusPercent');
+            const progressBar = document.getElementById('progressBar');
+            const previewCard = document.getElementById('previewCard');
+            const youtubeCard = document.getElementById('youtubeCard');
+            const videoPreviewWrap = document.getElementById('videoPreviewWrap');
+            const audioPreviewWrap = document.getElementById('audioPreviewWrap');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const audioPlayer = document.getElementById('audioPlayer');
+            const mediaTitle = document.getElementById('mediaTitle');
+            const mediaMeta = document.getElementById('mediaMeta');
+            const saveToPhoneBtn = document.getElementById('saveToPhoneBtn');
+            const directDownloadLink = document.getElementById('directDownloadLink');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const ytCopyOnlyBtn = document.getElementById('ytCopyOnlyBtn');
+            const toastContainer = document.getElementById('toastContainer');
+            const ytOpenBtns = Array.from(document.querySelectorAll('.yt-open-btn'));
+
+            let autoDownloadEnabled = true;
+            let selectedFormatKey = '4k';
+            let currentDirectUrl = '';
+            let currentFilename = 'video.mp4';
+            let toastTimer = null;
+
+            try {
+                if (localStorage.getItem('theme') === 'light') {
+                    htmlEl.classList.remove('dark');
+                }
+            } catch (e) {}
+
+            themeToggle.addEventListener('click', function () {
+                htmlEl.classList.toggle('dark');
+                try {
+                    localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+                } catch (e) {}
+            });
+
+            function renderQualityPills() {
+                const labels = {
+                    '4k': '4K Max • MP4',
+                    'hd': 'HD Video • MP4',
+                    'mp3': 'Audio Only • MP3'
+                };
+                selectedFormatLabel.textContent = labels[selectedFormatKey] || '4K Max • MP4';
+                qualityPills.forEach(function (pill) {
+                    const active = pill.dataset.format === selectedFormatKey;
+                    pill.className = active
+                        ? 'quality-pill py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center bg-gradient-to-r from-cyan-500 to-sky-500 text-white shadow-md'
+                        : 'quality-pill py-2.5 px-2 rounded-xl text-xs font-bold flex flex-col items-center text-slate-600 dark:text-slate-400';
+                });
+            }
+            renderQualityPills();
+
+            qualityPills.forEach(function (pill) {
+                pill.addEventListener('click', function () {
+                    selectedFormatKey = pill.dataset.format;
+                    renderQualityPills();
+                });
+            });
+
+            autoDownloadToggle.addEventListener('click', function () {
+                autoDownloadEnabled = !autoDownloadEnabled;
+                autoDownloadToggle.className = 'relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ' + (autoDownloadEnabled ? 'bg-cyan-500' : 'bg-slate-300 dark:bg-white/15');
+                autoDownloadThumb.classList.toggle('translate-x-5', autoDownloadEnabled);
+            });
+
+            function showToast(msg, type) {
+                type = type || 'info';
+                toastContainer.innerHTML = '';
+                const el = document.createElement('div');
+                const color = type === 'success' ? 'bg-emerald-500 text-white' : (type === 'error' ? 'bg-rose-500 text-white' : 'bg-slate-900 text-white');
+                el.className = 'toast-enter mx-auto px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold text-center ' + color;
+                el.textContent = msg;
+                toastContainer.appendChild(el);
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { el.remove(); }, 3000);
+            }
+
+            function setStatus(label, pct, done) {
+                statusBox.classList.remove('hidden');
+                statusLabel.textContent = label;
+                statusPercent.textContent = pct + '%';
+                progressBar.style.width = pct + '%';
+                progressBar.className = done
+                    ? 'h-full w-full rounded-full bg-emerald-500 transition-all duration-300'
+                    : 'h-full rounded-full bg-gradient-to-r from-cyan-400 via-sky-500 to-rose-500 progress-animated transition-all duration-300';
+            }
+
+            function detectPlatform(url) {
+                const lower = (url || '').toLowerCase();
+                if (lower.indexOf('tiktok.com') !== -1) return 'tiktok';
+                if (lower.indexOf('twitter.com') !== -1 || lower.indexOf('x.com') !== -1) return 'x';
+                if (lower.indexOf('youtube.com') !== -1 || lower.indexOf('youtu.be') !== -1) return 'youtube';
+                return null;
+            }
+
+            function sanitizeFilename(name, fallbackExt) {
+                fallbackExt = fallbackExt || 'mp4';
+                const cleaned = (name || '')
+                    .replace(/[^a-zA-Z0-9._-]/g, '_')
+                    .slice(0, 80);
+                if (!cleaned) return 'media_' + Date.now() + '.' + fallbackExt;
+                return cleaned.indexOf('.') !== -1 ? cleaned : (cleaned + '.' + fallbackExt);
+            }
+
+            function showMediaCard(opts) {
+                youtubeCard.classList.add('hidden');
+                currentDirectUrl = opts.url;
+                currentFilename = opts.filename;
+                directDownloadLink.href = opts.url;
+                directDownloadLink.setAttribute('download', opts.filename);
+                mediaTitle.textContent = opts.title;
+                mediaMeta.textContent = opts.meta;
+
+                if (opts.isAudio) {
+                    videoPlayer.pause();
+                    videoPlayer.src = '';
+                    videoPreviewWrap.classList.add('hidden');
+                    audioPreviewWrap.classList.remove('hidden');
+                    audioPlayer.src = opts.url;
+                } else {
+                    audioPlayer.pause();
+                    audioPlayer.src = '';
+                    audioPreviewWrap.classList.add('hidden');
+                    videoPreviewWrap.classList.remove('hidden');
+                    videoPlayer.src = opts.url;
+                    videoPlayer.poster = opts.poster || '';
+                }
+                previewCard.classList.remove('hidden');
+            }
+
+            async function saveToPhoneDownloads(mediaUrl, filename) {
+                if (!mediaUrl) return;
+                setStatus('ဖုန်း Downloads ထဲသို့ ဒေါင်းလုပ်ဆွဲနေပါသည်...', 70, false);
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(function () { controller.abort(); }, 35000);
+                    const res = await fetch(mediaUrl, { mode: 'cors', signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+
+                    const blob = await res.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = blobUrl;
+                    a.download = filename;
+                    a.rel = 'noopener';
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 15000);
+
+                    setStatus('Downloads folder ထဲသို့ သိမ်းဆည်းပြီးပါပြီ ✓', 100, true);
+                    showToast('ဖုန်း Downloads ထဲသို့ စတင်သိမ်းဆည်းလိုက်ပါပြီ ✓', 'success');
+                } catch (err) {
+                    try {
+                        const a = document.createElement('a');
+                        a.href = mediaUrl;
+                        a.download = filename;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                    } catch (e2) {}
+                    setStatus('အသင့်ဖြစ်ပါပြီ ✓', 100, true);
+                    showToast('တိုက်ရိုက်ဒေါင်းလုပ် စတင်လိုက်ပါပြီ (Downloads ထဲ စစ်ဆေးပါ)', 'info');
+                }
+            }
+
+            function extractXStatus(url) {
+                const m = url.match(/(?:twitter[.]com|x[.]com)[/]([^/ ?]+)[/]status[/]([0-9]+)/i);
+                return m ? { user: m[1], id: m[2] } : null;
+            }
+
+            async function startDownloadFlow(rawUrl) {
+                const url = (rawUrl || '').trim();
+                if (!url) {
+                    showToast('TikTok, X သို့မဟုတ် YouTube လင့်ခ်ကို အရင်ထည့်ပါ', 'error');
+                    return;
+                }
+
+                const platform = detectPlatform(url);
+                if (!platform) {
+                    showToast('TikTok, X သို့မဟုတ် YouTube လင့်ခ်ကိုသာ ထည့်ပါ', 'error');
+                    return;
+                }
+
+                if (platform === 'youtube') {
+                    previewCard.classList.add('hidden');
+                    youtubeCard.classList.remove('hidden');
+                    setStatus('YTSave ဖြင့် ဒေါင်းလုဒ်ဆွဲရန် အသင့်ဖြစ်ပါပြီ ✓', 100, true);
+                    try {
+                        await navigator.clipboard.writeText(url);
+                        showToast('YouTube လင့်ခ် Copy ကူးပြီးပါပြီ၊ YTSave ခလုတ်နှိပ်ပါ', 'success');
+                    } catch (e) {
+                        showToast('အောက်ပါ YTSave ခလုတ်ကို နှိပ်၍ ဒေါင်းပါ', 'info');
+                    }
+                    return;
+                }
+
+                const isAudioMode = selectedFormatKey === 'mp3';
+                const wantsMax = selectedFormatKey === '4k';
+
+                downloadBtn.disabled = true;
+                btnSpinner.classList.remove('hidden');
+                btnText.textContent = isAudioMode ? 'MP3 ရှာဖွေနေပါသည်...' : 'Video ရှာဖွေနေပါသည်...';
+                setStatus('မီဒီယာ ရှာဖွေနေပါသည်...', 35, false);
+
+                try {
+                    if (platform === 'tiktok') {
+                        const res = await fetch('https://www.tikwm.com/api/?url=' + encodeURIComponent(url) + '&hd=1');
+                        const json = res.ok ? await res.json() : null;
+                        const data = json && json.data ? json.data : null;
+
+                        const videoUrl = data ? (wantsMax ? (data.hdplay || data.play || data.wmplay) : (data.play || data.hdplay || data.wmplay)) : '';
+                        const audioUrl = data ? (data.music || (data.music_info && data.music_info.play) || '') : '';
+                        const mediaUrl = isAudioMode ? audioUrl : videoUrl;
+
+                        if (!mediaUrl) {
+                            statusBox.classList.add('hidden');
+                            showToast('TikTok မီဒီယာကို ယခုမရရှိနိုင်ပါ', 'error');
+                            return;
+                        }
+
+                        const ext = isAudioMode ? 'mp3' : 'mp4';
+                        const filename = sanitizeFilename('tiktok_' + selectedFormatKey + '_' + Date.now() + '.' + ext, ext);
+                        const meta = isAudioMode ? 'MP3 • Audio' : (wantsMax && data.hdplay ? '4K/HD Max • MP4' : 'HD • MP4');
+
+                        showMediaCard({
+                            url: mediaUrl,
+                            filename: filename,
+                            title: (data.author && data.author.nickname) ? data.author.nickname : 'TikTok',
+                            meta: meta,
+                            poster: data.cover || '',
+                            isAudio: isAudioMode
+                        });
+                        if (autoDownloadEnabled) {
+                            await saveToPhoneDownloads(mediaUrl, filename);
+                        } else {
+                            setStatus('အသင့်ဖြစ်ပါပြီ ✓', 100, true);
+                        }
+                        return;
+                    }
+
+                    if (platform === 'x') {
+                        const parsed = extractXStatus(url);
+                        if (!parsed) {
+                            statusBox.classList.add('hidden');
+                            showToast('X လင့်ခ်ပုံစံကို ပြန်စစ်ဆေးပါ', 'error');
+                            return;
+                        }
+                        const res = await fetch('https://api.fxtwitter.com/' + encodeURIComponent(parsed.user) + '/status/' + parsed.id);
+                        const data = res.ok ? await res.json() : null;
+                        const videos = (data && data.tweet && data.tweet.media && data.tweet.media.videos) ? data.tweet.media.videos : [];
+                        const firstVid = videos[0] || {};
+                        const variants = (firstVid.variants || [])
+                            .filter(function (v) { return v.content_type === 'video/mp4' && v.url; })
+                            .sort(function (a, b) { return (b.bitrate || 0) - (a.bitrate || 0); });
+
+                        const bestUrl = (variants[0] && variants[0].url) ? variants[0].url : (firstVid.url || '');
+                        const lowUrl = (variants[variants.length - 1] && variants[variants.length - 1].url) ? variants[variants.length - 1].url : bestUrl;
+                        const mediaUrl = wantsMax ? bestUrl : (selectedFormatKey === 'hd' ? bestUrl : lowUrl);
+
+                        if (!mediaUrl) {
+                            statusBox.classList.add('hidden');
+                            showToast('ဤ X ပို့စ်တွင် ဗီဒီယို မတွေ့ရှိပါ', 'error');
+                            return;
+                        }
+
+                        const ext = isAudioMode ? 'mp3' : 'mp4';
+                        const filename = sanitizeFilename('x_' + selectedFormatKey + '_' + parsed.id + '.' + ext, ext);
+                        const meta = isAudioMode ? 'MP3/Audio Stream • X' : (wantsMax ? 'Max Quality • MP4' : 'HD • MP4');
+
+                        showMediaCard({
+                            url: mediaUrl,
+                            filename: filename,
+                            title: (data.tweet && data.tweet.author && data.tweet.author.name) ? data.tweet.author.name : 'X Video',
+                            meta: meta,
+                            poster: firstVid.thumbnail_url || '',
+                            isAudio: isAudioMode
+                        });
+                        if (autoDownloadEnabled) {
+                            await saveToPhoneDownloads(mediaUrl, filename);
+                        } else {
+                            setStatus('အသင့်ဖြစ်ပါပြီ ✓', 100, true);
+                        }
+                    }
+                } catch (err) {
+                    statusBox.classList.add('hidden');
+                    showToast('ချိတ်ဆက်မှု အဆင်မပြေပါ၊ ပြန်စမ်းကြည့်ပါ', 'error');
+                } finally {
+                    downloadBtn.disabled = false;
+                    btnSpinner.classList.add('hidden');
+                    btnText.textContent = 'Download လုပ်ရန်';
+                }
+            }
+
+            ytOpenBtns.forEach(function (btn) {
+                btn.addEventListener('click', async function () {
+                    const url = videoUrlInput.value.trim();
+                    const site = btn.dataset.ytSite;
+                    if (url) {
+                        try { await navigator.clipboard.writeText(url); } catch (e) {}
+                    }
+                    showToast('လင့်ခ် Copy ကူးပြီးပါပြီ၊ ဖွင့်လာသောဆိုက်တွင် Paste ချပါ', 'success');
+                    window.open(site, '_blank', 'noopener,noreferrer');
+                });
+            });
+
+            ytCopyOnlyBtn.addEventListener('click', async function () {
+                const url = videoUrlInput.value.trim();
+                if (!url) {
+                    showToast('ကူးယူရန် YouTube လင့်ခ်မရှိပါ', 'info');
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(url);
+                    showToast('YouTube Link ကူးယူပြီးပါပြီ ✓', 'success');
+                } catch (e) {
+                    showToast('Link ကူးယူ၍ မရပါ', 'error');
+                }
+            });
+
+            downloadBtn.addEventListener('click', function () {
+                startDownloadFlow(videoUrlInput.value);
+            });
+
+            saveToPhoneBtn.addEventListener('click', function () {
+                if (!currentDirectUrl) {
+                    showToast('သိမ်းဆည်းရန် လင့်ခ်မရှိသေးပါ', 'info');
+                    return;
+                }
+                saveToPhoneDownloads(currentDirectUrl, currentFilename);
+            });
+
+            copyLinkBtn.addEventListener('click', async function () {
+                const text = currentDirectUrl || videoUrlInput.value.trim();
+                if (!text) {
+                    showToast('ကူးယူရန် လင့်ခ်မရှိပါ', 'info');
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast('Link ကူးယူပြီးပါပြီ ✓', 'success');
+                } catch (e) {
+                    showToast('Link ကူးယူ၍ မရပါ', 'error');
+                }
+            });
+
+            pasteBtn.addEventListener('click', async function () {
+                try {
+                    const text = (await navigator.clipboard.readText()).trim();
+                    if (!text) {
+                        showToast('Clipboard ထဲတွင် လင့်ခ်မရှိပါ', 'info');
+                        return;
+                    }
+                    videoUrlInput.value = text;
+                    clearBtn.classList.remove('hidden');
+                    if (autoDownloadEnabled) startDownloadFlow(text);
+                } catch (e) {
+                    showToast('ဖိနှိပ်ပြီး Paste ချပေးပါ', 'info');
+                }
+            });
+
+            clearBtn.addEventListener('click', function () {
+                videoUrlInput.value = '';
+                currentDirectUrl = '';
+                clearBtn.classList.add('hidden');
+                statusBox.classList.add('hidden');
+                previewCard.classList.add('hidden');
+                youtubeCard.classList.add('hidden');
+            });
+
+            videoUrlInput.addEventListener('input', function () {
+                clearBtn.classList.toggle('hidden', !videoUrlInput.value.trim());
+            });
+        })();
+    </script>
+</body>
+</html>
